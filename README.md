@@ -39,10 +39,10 @@ cp -r ../stratum-fuzzing-corpus/* fuzz/corpus/
 # ln -s ../../stratum-fuzzing-corpus/* fuzz/corpus/
 ```
 
-3. Run fuzzing with the corpus (e.g.: `deserialize_sv2frame` target)
+3. Run fuzzing with the corpus (e.g.: `end_to_end_serialization_for_frames` target)
 ```bash
 cd stratum
-cargo +nightly fuzz run deserialize_sv2frame
+cargo +nightly fuzz run end_to_end_serialization_for_frames
 ```
 
 ### Continuous Fuzzing
@@ -51,7 +51,7 @@ For 24/7 fuzzing operations, the corpus provides a solid foundation:
 
 ```bash
 # Run with multiple jobs using all CPU cores
-cargo +nightly fuzz run deserialize_sv2frame -- \
+cargo +nightly fuzz run end_to_end_serialization_for_frames -- \
   -max_total_time=0 \
   -jobs=$(nproc) \
   -workers=$(nproc)
